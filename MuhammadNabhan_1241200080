@@ -1,0 +1,73 @@
+from sensor import Sensor, SensorSeismik
+
+s1 = Sensor("S001", "Sumatera", "Tektonik")
+s1.info()
+
+print("===============")
+
+s2 = SensorSeismik("S002", "Papua", "Vulkanik", 100)
+s2.info()
+print("Frekuensi sampling:", s2.frekuensi_sampling)
+
+durasi = int(input("Masukkan durasi (detik): "))
+print("Jumlah sampel:", s2.jumlah_sampel(durasi))
+
+# class sensor biasa
+class Sensor:
+    def __init__(self, id_sensor, lokasi, jenis):
+        self.id_sensor = id_sensor
+        self.lokasi = lokasi
+        self.jenis = jenis
+
+    def info(self):
+        print("ID:", self.id_sensor)
+        print("Lokasi:", self.lokasi)
+        print("Jenis:", self.jenis)
+
+# class turunan dari sensor
+class SensorSeismik(Sensor):
+    def __init__(self, id_sensor, lokasi, jenis, frekuensi_sampling):
+        # manggil class atasnya biar gak error
+        Sensor.__init__(self, id_sensor, lokasi, jenis)
+        self.frekuensi_sampling = frekuensi_sampling
+
+    def jumlah_sampel(self, durasi_detik):
+        # rumusnya cuma kali frekuensi * detik
+        hasil = self.frekuensi_sampling * durasi_detik
+        return hasil
+
+#Class abstrak survey
+# import biar bisa pake class abstrak
+from abc import ABC, abstractmethod
+
+# class abstrak (template doang)
+class Survey(ABC):
+    @abstractmethod
+    def processing(self):
+        pass  # artinya belum diisi, nanti diisi di class anak
+
+# class turunan pertama
+class SeismicSurvey(Survey):
+    def processing(self):
+        print("SeismicSurvey: lagi filtering data seismik biar gak noise")
+
+# class turunan kedua
+class GravitySurvey(Survey):
+    def processing(self):
+        print("GravitySurvey: lagi upward continuation buat data gravitasi")
+
+# class turunan ketiga
+class MagnetikSurvey(Survey):
+    def processing(self):
+        print("MagnetikSurvey: lagi mapping anomali magnetik")
+
+# bikin list isi object dari semua survey
+daftar_survey = [
+    SeismicSurvey(),
+    GravitySurvey(),
+    MagnetikSurvey()
+]
+
+# looping buat manggil processing() masing-masing
+for s in daftar_survey:
+    s.processing()
