@@ -1,0 +1,49 @@
+shot,receiver,twt
+0,100,200
+0,200,350
+0,300,480
+0,400,600
+
+#Latihan Two-Way Travel Time (TWT)
+import csv
+
+try:
+    # buka file data_twt.txt
+    with open("data_twt.txt", "r") as file:
+        reader = csv.DictReader(file)
+        data = list(reader)
+
+    # ubah kolom twt ke tipe float
+    for row in data:
+        row["twt"] = float(row["twt"])
+
+    # cari nilai minimum twt
+    twt_min = min(row["twt"] for row in data)
+
+    # normalisasi twt dan tambahkan ke data
+    for row in data:
+        try:
+            row["twt_normalized"] = (row["twt"] - twt_min) / (600 - twt_min)
+        except ZeroDivisionError:
+            row["twt_normalized"] = 0  # jika error bagi 0, set ke 0
+
+    # simpan hasil ke file baru
+    with open("data_twt_normalized.csv", "w", newline="") as file:
+        fieldnames = ["shot", "receiver", "twt", "twt_normalized"]
+        writer = csv.DictWriter(file, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(data)
+
+    print("Data berhasil dinormalisasi dan disimpan ke data_twt_normalized.csv")
+
+except FileNotFoundError:
+    print("File data_twt.txt tidak ditemukan. Pastikan file berada di folder yang sama dengan script ini.")
+except Exception as e:
+    print("Terjadi kesalahan:", e)
+
+
+shot,receiver,twt,twt_normalized
+0,100,200.0,0.0
+0,200,350.0,0.375
+0,300,480.0,0.7
+0,400,600.0,1.0
