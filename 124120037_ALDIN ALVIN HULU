@@ -1,0 +1,82 @@
+Challenges 1
+# Kelas induk
+class Sensor:
+    def __init__(self, id_sensor, lokasi, jenis):
+        self.id_sensor = id_sensor
+        self.lokasi = lokasi
+        self.jenis = jenis
+
+    def info(self):
+        return f"Sensor ID: {self.id_sensor}\nLokasi: {self.lokasi}\nJenis: {self.jenis}"
+
+
+# Kelas turunan
+class SensorSeismik(Sensor):
+    def __init__(self, id_sensor, lokasi, jenis, frekuensi_sampling):
+        # memanggil konstruktor dari kelas induk
+        super().__init__(id_sensor, lokasi, jenis)
+        self.frekuensi_sampling = frekuensi_sampling
+
+    def jumlah_sampel(self, durasi_detik):
+        """
+        Menghitung jumlah data amplitudo (sampel)
+        durasi_detik: lama waktu perekaman (detik)
+        """
+        return self.frekuensi_sampling * durasi_detik
+
+    def info(self):
+        # menambahkan informasi frekuensi sampling
+        return super().info() + f"\nFrekuensi Sampling: {self.frekuensi_sampling} Hz"
+
+
+# Contoh penggunaan
+sensor1 = SensorSeismik("S-001", "Sumatera Utara", "Seismik", 100)
+print(sensor1.info())
+print("Jumlah sampel dalam 60 detik:", sensor1.jumlah_sampel(60))
+
+Challenges 2
+from abc import ABC, abstractmethod
+
+# Kelas abstrak
+class Survey(ABC):
+    def __init__(self, lokasi):
+        self.lokasi = lokasi
+
+    @abstractmethod
+    def processing(self):
+        pass  # Harus diimplementasikan oleh kelas turunan
+
+
+# Turunan 1: Seismic Survey
+class SeismicSurvey(Survey):
+    def processing(self):
+        print(f"[{self.lokasi}] Proses Seismic: Filtering dan stacking data seismik...")
+
+
+# Turunan 2: Gravity Survey
+class GravitySurvey(Survey):
+    def processing(self):
+        print(f"[{self.lokasi}] Proses Gravity: Upward continuation dan Bouguer correction...")
+
+
+# Turunan 3: Magnetik Survey
+class MagnetikSurvey(Survey):
+    def processing(self):
+        print(f"[{self.lokasi}] Proses Magnetik: Anomaly mapping dan filtering data medan magnet...")
+
+
+# Membuat beberapa objek
+survey_list = [
+    SeismicSurvey("Sumatera Utara"),
+    GravitySurvey("Kalimantan Timur"),
+    MagnetikSurvey("Papua Barat")
+]
+
+# Iterasi untuk memanggil method processing()
+for survey in survey_list:
+    survey.processing()
+
+Hasil saat dijalankan:
+[Sumatera Utara] Proses Seismic: Filtering dan stacking data seismik...
+[Kalimantan Timur] Proses Gravity: Upward continuation dan Bouguer correction...
+[Papua Barat] Proses Magnetik: Anomaly mapping dan filtering data medan magnet...
