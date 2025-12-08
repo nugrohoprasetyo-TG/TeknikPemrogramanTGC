@@ -1,0 +1,14 @@
+# Pertemuan 3 Challange 1
+def hitung_total(harga, jumlah, diskon):
+    total = harga * jumlah
+    potongan = total * (diskon / 100)
+    total_bayar = total - potongan
+    return total_bayar
+
+
+# input dari user
+harga = int(input("Masukkan harga barang: "))
+jumlah = int(input("Masukkan jumlah barang: "))
+diskon = int(input("Masukkan diskon (%): "))
+
+print("Total belanja =", hitung_total(harga, jumlah, diskon))
