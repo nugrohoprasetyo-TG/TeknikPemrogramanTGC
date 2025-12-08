@@ -1,0 +1,22 @@
+# Pertemuan 10
+import sqlite3
+import pandas as pd
+
+# 1. Koneksi ke database
+conn = sqlite3.connect("geofisika.db")
+cursor = conn.cursor()
+
+# 2. Query data
+query = """
+SELECT s.nama_survey, s.lokasi, d.titik_x, d.titik_y, d.amplitudo, d.waktu_tiba
+FROM Data_Seismik d
+JOIN Survey s ON d.id_survey = s.id_survey;
+"""
+
+# 3. Load ke pandas
+df = pd.read_sql_query(query, conn)
+
+# 4. Tutup koneksi
+conn.close()
+
+print(df.head())
