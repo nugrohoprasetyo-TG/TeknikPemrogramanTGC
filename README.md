@@ -1,2 +1,12 @@
-# TeknikPemrogramanTGC
-Repo ini merupakan tempat latihan bahasa python dalam geofisika
+Visualisasi Seismik SEGY
+
+Tugas Visualisasi Seismik menggunakan Python dan Streamlit.
+
+Fitur
+
+Visualisasi data seismik
+
+Interface berbasis Streamlit
+
+This is a test commit for pull request.
+
